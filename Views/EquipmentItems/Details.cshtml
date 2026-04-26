@@ -1,0 +1,40 @@
+﻿@model EquipmentRental.Models.EquipmentItem.EquipmentItemFormDetailsViewModel
+
+@{
+    ViewData["Title"] = "Детайли за оборудване";
+}
+
+<div class="card shadow-sm mt-4">
+    <div class="card-header bg-primary text-white">
+        <h4 class="mb-0">Детайли за оборудване</h4>
+    </div>
+
+    <div class="card-body">
+
+        @if (!string.IsNullOrEmpty(Model.ImageUrl))
+        {
+            <div class="text-center mb-3">
+                <img src="@Model.ImageUrl" alt="Image" width="200" class="rounded shadow-sm" />
+            </div>
+        }
+
+        <dl class="row">
+            <dt class="col-sm-3">Име</dt>
+            <dd class="col-sm-9">@Model.Name</dd>
+
+            <dt class="col-sm-3">Описание</dt>
+            <dd class="col-sm-9">@Model.Description</dd>
+
+            <dt class="col-sm-3">Състояние</dt>
+            <dd class="col-sm-9">@Model.Condition</dd>
+
+            <dt class="col-sm-3">Наличност</dt>
+            <dd class="col-sm-9">@Model.AvailableQuantity</dd>
+        </dl>
+    </div>
+
+    <div class="card-footer d-flex justify-content-between">
+        <a asp-action="Index" class="btn btn-secondary">Назад</a>
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Редакция</a>
+    </div>
+</div>

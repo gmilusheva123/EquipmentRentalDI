@@ -1,0 +1,28 @@
+﻿@model EquipmentRental.Models.Account.LoginViewModel
+
+<div class="container mt-5" style="max-width: 400px;">
+    <h2 class="text-center mb-4">Вход</h2>
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger">@ViewBag.Error</div>
+    }
+
+    <form method="post">
+        <div class="mb-3">
+            <label>Потребителско име</label>
+            <input asp-for="UserName" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label>Парола</label>
+            <input asp-for="Password" type="password" class="form-control" />
+        </div>
+
+        <button class="btn btn-primary w-100">Вход</button>
+
+        <div class="text-center mt-3">
+            <a asp-action="Register">Регистрация</a>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,59 @@
+﻿@{
+    ViewData["Title"] = "Начало";
+}
+
+<div class="container mt-4">
+
+    <div class="text-center mb-5">
+        <h1 class="fw-bold">Система за управление на оборудване</h1>
+        <p class="text-muted fs-5">
+            Добре дошли в административния панел. Изберете секция, за да продължите.
+        </p>
+    </div>
+
+    <div class="row g-4">
+
+        <!-- Потребители -->
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body text-center">
+                    <i class="bi bi-people-fill fs-1 text-primary"></i>
+                    <h4 class="mt-3">Потребители</h4>
+                    <p class="text-muted">Управление на потребители и роли.</p>
+                    <a asp-controller="Users" asp-action="Index" class="btn btn-primary w-100">
+                        Към потребителите
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Оборудване -->
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body text-center">
+                    <i class="bi bi-box-seam fs-1 text-success"></i>
+                    <h4 class="mt-3">Оборудване</h4>
+                    <p class="text-muted">Добавяне, редакция и наличности.</p>
+                    <a asp-controller="EquipmentItems" asp-action="Index" class="btn btn-success w-100">
+                        Към оборудването
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Заявки за наем -->
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body text-center">
+                    <i class="bi bi-clipboard-check fs-1 text-warning"></i>
+                    <h4 class="mt-3">Заявки за наем</h4>
+                    <p class="text-muted">Преглед и управление на заявки.</p>
+                    <a asp-controller="RentalRequests" asp-action="Index" class="btn btn-warning w-100 text-white">
+                        Към заявките
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

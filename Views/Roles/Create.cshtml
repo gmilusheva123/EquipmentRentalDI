@@ -1,0 +1,28 @@
+﻿@model EquipmentRental.Models.Role.RoleFormCreateViewModel
+
+@{
+    ViewData["Title"] = "Нова роля";
+}
+
+<div class="card shadow-sm mt-4">
+    <div class="card-header bg-success text-white">
+        <h4 class="mb-0">Създаване на нова роля</h4>
+    </div>
+
+    <div class="card-body">
+        <form asp-action="Create">
+
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label">Име</label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="d-flex justify-content-between">
+                <a asp-action="Index" class="btn btn-secondary">Назад</a>
+                <button type="submit" class="btn btn-success">Създай</button>
+            </div>
+
+        </form>
+    </div>
+</div>

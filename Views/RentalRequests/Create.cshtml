@@ -1,0 +1,84 @@
+﻿@model EquipmentRental.Models.RentalRequest.RentalRequestFormCreateViewModel
+
+@{
+    ViewData["Title"] = "Нова заявка";
+    var today = DateTime.Now.ToString("yyyy-MM-dd");
+}
+
+<div class="card shadow-sm mt-4">
+    <div class="card-header bg-success text-white">
+        <h4 class="mb-0">Създаване на нова заявка</h4>
+    </div>
+
+    <div class="card-body">
+        <form asp-action="Create">
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="StartDate" class="form-label">Начална дата</label>
+                    <input asp-for="StartDate"
+                           class="form-control"
+                           type="date"
+                           value="@today"
+                           min="@today" />
+                    <span asp-validation-for="StartDate" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="EndDate" class="form-label">Крайна дата</label>
+                    <input asp-for="EndDate"
+                           class="form-control"
+                           type="date"
+                           value="@today"
+                           min="@today" />
+                    <span asp-validation-for="EndDate" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Comment" class="form-label">Коментар</label>
+                <textarea asp-for="Comment" class="form-control"></textarea>
+            </div>
+
+            <hr />
+
+            <h5 class="fw-bold mb-3">Избор на оборудване</h5>
+
+            <table class="table table-bordered">
+                <thead class="table-light">
+                    <tr>
+                        <th>Артикул</th>
+                        <th>Наличност</th>
+                        <th>Количество</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (int i = 0; i < Model.Equipment.Count; i++)
+                    {
+                        <tr>
+                            <td>
+                                @Model.Equipment[i].Name
+                                <input type="hidden" asp-for="Equipment[i].EquipmentItemId" />
+                                <input type="hidden" asp-for="Equipment[i].Name" />
+                                <input type="hidden" asp-for="Equipment[i].AvailableQuantity" />
+                            </td>
+                            <td>@Model.Equipment[i].AvailableQuantity</td>
+                            <td>
+                                <input asp-for="Equipment[i].SelectedQuantity"
+                                       class="form-control"
+                                       min="0"
+                                       max="@Model.Equipment[i].AvailableQuantity" />
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            <div class="d-flex justify-content-between">
+                <a asp-action="MyRequests" class="btn btn-secondary">Назад</a>
+                <button type="submit" class="btn btn-success">Създай</button>
+            </div>
+
+        </form>
+    </div>
+</div>

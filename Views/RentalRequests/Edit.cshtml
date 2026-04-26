@@ -1,0 +1,54 @@
+﻿@model EquipmentRental.Models.RentalRequest.RentalRequestFormEditViewModel
+
+@{
+    ViewData["Title"] = "Редакция на заявка";
+}
+
+<div class="card shadow-sm mt-4">
+    <div class="card-header bg-warning">
+        <h4 class="mb-0">Редакция на заявка</h4>
+    </div>
+
+    <div class="card-body">
+        <form asp-action="Edit">
+            <input type="hidden" asp-for="Id" />
+
+            <div class="mb-3">
+                <label class="form-label">Потребител</label>
+                <input class="form-control" value="@Model.UserName" disabled />
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="StartDate" class="form-label">Начална дата</label>
+                    <input asp-for="StartDate" class="form-control" type="date" />
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="EndDate" class="form-label">Крайна дата</label>
+                    <input asp-for="EndDate" class="form-control" type="date" />
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Comment" class="form-label">Коментар</label>
+                <textarea asp-for="Comment" class="form-control"></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Status" class="form-label">Статус</label>
+                <select asp-for="Status" class="form-select">
+                    <option value="В изчакване">В изчакване</option>
+                    <option value="Одобрена">Одобрена</option>
+                    <option value="Отхвърлена">Отхвърлена</option>
+                </select>
+            </div>
+
+            <div class="d-flex justify-content-between">
+                <a asp-action="Index" class="btn btn-secondary">Назад</a>
+                <button type="submit" class="btn btn-warning">Запази</button>
+            </div>
+
+        </form>
+    </div>
+</div>

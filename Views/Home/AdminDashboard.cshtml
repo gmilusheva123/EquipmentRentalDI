@@ -1,0 +1,47 @@
+﻿@model EquipmentRental.Models.Home.AdminDashboardViewModel
+
+@{
+    ViewData["Title"] = "Администраторски панел";
+}
+
+<h2 class="fw-bold mb-4">Администраторски панел</h2>
+
+<div class="row g-4">
+
+    <div class="col-md-3">
+        <div class="card text-center shadow-sm">
+            <div class="card-body">
+                <h3>@Model.UsersCount</h3>
+                <p>Потребители</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center shadow-sm">
+            <div class="card-body">
+                <h3>@Model.EquipmentCount</h3>
+                <p>Оборудване</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center shadow-sm">
+            <div class="card-body">
+                <h3>@Model.RequestsCount</h3>
+                <p>Заявки</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center shadow-sm">
+            <div class="card-body">
+                <h3>@Model.PendingCount</h3>
+                <p>В изчакване</p>
+            </div>
+        </div>
+    </div>
+
+</div>

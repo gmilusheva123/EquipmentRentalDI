@@ -1,0 +1,35 @@
+﻿@model EquipmentRental.Models.EquipmentItem.EquipmentItemFormDeleteViewModel
+
+@{
+    ViewData["Title"] = "Изтриване на артикул";
+}
+
+<div class="card shadow-sm mt-4">
+    <div class="card-header bg-danger text-white">
+        <h4 class="mb-0">Изтриване на артикул</h4>
+    </div>
+
+    <div class="card-body">
+        <p class="text-danger fw-bold">Сигурни ли сте, че искате да изтриете този артикул?</p>
+
+        <dl class="row">
+            <dt class="col-sm-3">Име</dt>
+            <dd class="col-sm-9">@Model.Name</dd>
+
+            <dt class="col-sm-3">Състояние</dt>
+            <dd class="col-sm-9">@Model.Condition</dd>
+
+            <dt class="col-sm-3">Наличност</dt>
+            <dd class="col-sm-9">@Model.AvailableQuantity</dd>
+        </dl>
+    </div>
+
+    <div class="card-footer d-flex justify-content-between">
+        <a asp-action="Index" class="btn btn-secondary">Отказ</a>
+
+        <form asp-action="Delete" method="post">
+            <input type="hidden" asp-for="Id" />
+            <button type="submit" class="btn btn-danger">Изтрий</button>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,29 @@
+﻿@model EquipmentRental.Models.Role.RoleFormEditViewModel
+
+@{
+    ViewData["Title"] = "Редакция на роля";
+}
+
+<div class="card shadow-sm mt-4">
+    <div class="card-header bg-warning">
+        <h4 class="mb-0">Редакция на роля</h4>
+    </div>
+
+    <div class="card-body">
+        <form asp-action="Edit">
+            <input type="hidden" asp-for="Id" />
+
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label">Име</label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="d-flex justify-content-between">
+                <a asp-action="Index" class="btn btn-secondary">Назад</a>
+                <button type="submit" class="btn btn-warning">Запази</button>
+            </div>
+
+        </form>
+    </div>
+</div>

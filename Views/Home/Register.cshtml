@@ -1,0 +1,44 @@
+﻿@model EquipmentRental.Models.Account.RegisterViewModel
+
+<div class="container mt-5" style="max-width: 400px;">
+    <h2 class="text-center mb-4">Регистрация</h2>
+
+    <form method="post">
+
+        <div class="mb-3">
+            <label>Потребителско име</label>
+            <input asp-for="UserName" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label>Парола</label>
+            <input asp-for="Password" type="password" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label>Име</label>
+            <input asp-for="FirstName" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label>Фамилия</label>
+            <input asp-for="LastName" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label>Роля</label>
+            <select asp-for="RoleId" class="form-control">
+                @foreach (var r in ViewBag.Roles)
+                {
+                    <option value="@r.Id">@r.Name</option>
+                }
+            </select>
+        </div>
+
+        <button class="btn btn-success w-100">Регистрация</button>
+
+        <div class="text-center mt-3">
+            <a asp-action="Login">Вход</a>
+        </div>
+    </form>
+</div>

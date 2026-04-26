@@ -1,0 +1,35 @@
+﻿@model EquipmentRental.Models.User.UserFormDeleteViewModel
+
+@{
+    ViewData["Title"] = "Изтриване на потребител";
+}
+
+<div class="card shadow-sm mt-4">
+    <div class="card-header bg-danger text-white">
+        <h4 class="mb-0">Изтриване на потребител</h4>
+    </div>
+
+    <div class="card-body">
+        <p class="text-danger fw-bold">Сигурни ли сте, че искате да изтриете този потребител?</p>
+
+        <dl class="row">
+            <dt class="col-sm-3">Потребителско име</dt>
+            <dd class="col-sm-9">@Model.UserName</dd>
+
+            <dt class="col-sm-3">Име и фамилия</dt>
+            <dd class="col-sm-9">@Model.FullName</dd>
+
+            <dt class="col-sm-3">Роля</dt>
+            <dd class="col-sm-9">@Model.RoleName</dd>
+        </dl>
+    </div>
+
+    <div class="card-footer d-flex justify-content-between">
+        <a asp-action="Index" class="btn btn-secondary">Отказ</a>
+
+        <form asp-action="Delete" method="post">
+            <input type="hidden" asp-for="Id" />
+            <button type="submit" class="btn btn-danger">Изтрий</button>
+        </form>
+    </div>
+</div>

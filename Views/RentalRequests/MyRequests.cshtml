@@ -1,0 +1,46 @@
+﻿@model IEnumerable<EquipmentRental.Models.RentalRequest.RentalRequestFormIndexViewModel>
+
+@{
+    ViewData["Title"] = "Моите заявки";
+}
+
+<h2 class="fw-bold mb-4">Моите заявки</h2>
+
+<div class="d-flex justify-content-end mb-3">
+    <a asp-action="Create" class="btn btn-primary">
+        <i class="bi bi-plus-circle"></i> Добави заявка
+    </a>
+</div>
+
+<table class="table table-hover table-bordered shadow-sm">
+    <thead class="table-dark">
+        <tr>
+            <th>Начална дата</th>
+            <th>Крайна дата</th>
+            <th>Статус</th>
+            <th style="width: 180px;">Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var r in Model)
+        {
+            <tr>
+                <td>@r.StartDate.ToShortDateString()</td>
+                <td>@r.EndDate.ToShortDateString()</td>
+                <td>@r.Status</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@r.Id" class="btn btn-info btn-sm text-white">
+                        Детайли
+                    </a>
+
+                    @if (r.Status == "В изчакване")
+                    {
+                        <a asp-action="Delete" asp-route-id="@r.Id" class="btn btn-danger btn-sm">
+                            Изтрий
+                        </a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
